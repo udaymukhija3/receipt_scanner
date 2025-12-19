@@ -1,0 +1,96 @@
+<View>
+  <Header value="Receipt Data Extraction - Label Studio Configuration"/>
+
+  <!-- Display the receipt image -->
+  <Image name="image" value="$image_url" zoom="true" zoomControl="true"/>
+
+  <!-- OCR Text Display (optional, for reference) -->
+  <Text name="ocr_text" value="$ocr_text" />
+
+  <Header value="Extract Receipt Information"/>
+
+  <!-- Merchant Name -->
+  <View style="box-shadow: 2px 2px 5px #999; padding: 20px; margin-top: 2em; border-radius: 5px;">
+    <Header value="Merchant Name" size="4"/>
+    <TextArea name="merchant_name" toName="image"
+              placeholder="Enter merchant/store name as it appears on receipt"
+              maxSubmissions="1" editable="true" required="true"/>
+  </View>
+
+  <!-- Total Amount -->
+  <View style="box-shadow: 2px 2px 5px #999; padding: 20px; margin-top: 2em; border-radius: 5px;">
+    <Header value="Total Amount" size="4"/>
+    <Number name="total_amount" toName="image"
+            placeholder="Enter total amount (e.g., 45.67)"
+            min="0" step="0.01" required="true"/>
+  </View>
+
+  <!-- Purchase Date -->
+  <View style="box-shadow: 2px 2px 5px #999; padding: 20px; margin-top: 2em; border-radius: 5px;">
+    <Header value="Purchase Date" size="4"/>
+    <DateTime name="purchase_date" toName="image"
+              placeholder="Select purchase date"
+              required="true" only="date"/>
+  </View>
+
+  <!-- Tax Amount -->
+  <View style="box-shadow: 2px 2px 5px #999; padding: 20px; margin-top: 2em; border-radius: 5px;">
+    <Header value="Tax Amount" size="4"/>
+    <Number name="tax_amount" toName="image"
+            placeholder="Enter tax amount (e.g., 3.45)"
+            min="0" step="0.01" required="false"/>
+  </View>
+
+  <!-- Line Items (repeatable) -->
+  <View style="box-shadow: 2px 2px 5px #999; padding: 20px; margin-top: 2em; border-radius: 5px;">
+    <Header value="Line Items" size="4"/>
+    <List name="line_items" toName="image"
+          elementValue="$line_item"
+          elementTag="View"
+          editable="true">
+      <View style="padding: 10px; border: 1px solid #ccc; margin: 5px 0; border-radius: 3px;">
+        <Header value="Item" size="5"/>
+        <TextArea name="item_description" toName="image"
+                  placeholder="Item description"
+                  value="$description"/>
+        <Number name="item_quantity" toName="image"
+                placeholder="Quantity"
+                value="$quantity"
+                min="1" step="1"/>
+        <Number name="item_unit_price" toName="image"
+                placeholder="Unit price"
+                value="$unit_price"
+                min="0" step="0.01"/>
+        <Number name="item_total_price" toName="image"
+                placeholder="Total price"
+                value="$total_price"
+                min="0" step="0.01"/>
+      </View>
+    </List>
+  </View>
+
+  <!-- Quality flags -->
+  <View style="box-shadow: 2px 2px 5px #999; padding: 20px; margin-top: 2em; border-radius: 5px;">
+    <Header value="Quality Assessment" size="4"/>
+    <Choices name="quality" toName="image" choice="multiple">
+      <Choice value="blurry_image"/>
+      <Choice value="low_quality_scan"/>
+      <Choice value="partial_receipt"/>
+      <Choice value="faded_text"/>
+      <Choice value="handwritten"/>
+      <Choice value="foreign_language"/>
+      <Choice value="unusual_format"/>
+    </Choices>
+
+    <Header value="Confidence" size="5"/>
+    <Rating name="labeling_confidence" toName="image" maxRating="5" icon="star" size="medium"/>
+  </View>
+
+  <!-- Additional notes -->
+  <View style="margin-top: 2em;">
+    <Header value="Notes (Optional)" size="4"/>
+    <TextArea name="notes" toName="image"
+              placeholder="Any additional notes or challenges with this receipt..."
+              rows="3" maxSubmissions="1" editable="true"/>
+  </View>
+</View>
